@@ -1,23 +1,36 @@
-import logo from './logo.svg';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
-
+import Navbar from './Navbar';
+import Profile from './components/Profile';
+import Products from './components/Products';
+import AddProducts from './components/AddProducts';
+import UpdateProducts from './components/UpdateProducts';
+import Logout from './components/Logout';
+import Footer from './components/Footer';
+import SignUp from './components/SignUp';
+import AuthComponents from './components/AuthComponents';
+import Login from './components/Login';
+ 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+     <BrowserRouter>
+     <Navbar/>
+     <Routes>
+          <Route element={<AuthComponents/>}>
+                <Route path="/" element={<Products />} />
+                <Route path="/add" element={<AddProducts />} />
+                <Route path="/update" element={<UpdateProducts />} />
+                <Route path="/update/:id" element={<UpdateProducts />} />
+                <Route path="/logout" element={<Logout />} />
+                <Route path="/profile" element={<Profile />} />
+          </Route>
+                <Route path="/signup" element={<SignUp/>} />
+                <Route path="/login" element={<Login/>} />
+      </Routes>
+      
+      </BrowserRouter>
+      <Footer/>
     </div>
   );
 }
