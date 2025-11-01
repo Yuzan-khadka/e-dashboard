@@ -29,9 +29,9 @@ export const useApi = ({
     const isFormFilled = Object.values(formData).every(
       (value) => String(value).trim() !== ""
     );
-
-    console.log(formData);
+   
     if (isFormFilled) {
+     
       try {
         const body = { ...formData, userId };
 
@@ -52,11 +52,13 @@ export const useApi = ({
         setFormData(initialValues);
         setError(false);
 
-        console.log(formData);
-
         if (saveUser) {
           localStorage.setItem("user", JSON.stringify(result));
           setTimeout(() => navigate("/"), 100);
+        }
+
+        if(method === "PATCH"){
+            setTimeout(() => navigate("/"), 100);
         }
       } catch (err) {
         setMessage(`${errorMsg} : ${err.message}`);

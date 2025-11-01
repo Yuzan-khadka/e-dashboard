@@ -4,7 +4,7 @@ import { useApi } from "../custom_hooks/useApi";
 
 const initialValues = {
   name: "",
-  email: "",
+  email: "", 
   password: "",
 };
 
